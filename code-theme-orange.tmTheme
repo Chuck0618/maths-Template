@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple Computer//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key><string>Orange Course Code</string>
+  <key>settings</key>
+  <array>
+    <dict>
+      <key>settings</key>
+      <dict>
+        <key>background</key><string>#27303c</string>
+        <key>foreground</key><string>#f8f8f8</string>
+        <key>caret</key><string>#e5e7eb</string>
+        <key>selection</key><string>#3f4a5c</string>
+        <key>invisibles</key><string>#9aa6b8</string>
+        <key>lineHighlight</key><string>#303a48</string>
+        <key>gutterForeground</key><string>#9aa6b8</string>
+      </dict>
+    </dict>
+    <dict>
+      <key>name</key><string>Comments</string>
+      <key>scope</key><string>comment, comment.line, comment.block</string>
+      <key>settings</key><dict><key>foreground</key><string>#9aa6b8</string><key>fontStyle</key><string>italic</string></dict>
+    </dict>
+    <dict>
+      <key>name</key><string>Keywords and control flow</string>
+      <key>scope</key><string>keyword, keyword.control, storage.modifier</string>
+      <key>settings</key><dict><key>foreground</key><string>#fa9e5f</string><key>fontStyle</key><string>bold</string></dict>
+    </dict>
+    <dict>
+      <key>name</key><string>Types</string>
+      <key>scope</key><string>storage.type, support.type, entity.name.type, entity.name.class</string>
+      <key>settings</key><dict><key>foreground</key><string>#aedeff</string></dict>
+    </dict>
+    <dict>
+      <key>name</key><string>Functions</string>
+      <key>scope</key><string>entity.name.function, support.function, meta.function-call</string>
+      <key>settings</key><dict><key>foreground</key><string>#fa9e5f</string><key>fontStyle</key><string>bold</string></dict>
+    </dict>
+    <dict>
+      <key>name</key><string>Strings</string>
+      <key>scope</key><string>string, string.quoted, punctuation.definition.string</string>
+      <key>settings</key><dict><key>foreground</key><string>#b0f5b4</string></dict>
+    </dict>
+    <dict>
+      <key>name</key><string>Numbers and constants</string>
+      <key>scope</key><string>constant.numeric, constant.language, constant.other</string>
+      <key>settings</key><dict><key>foreground</key><string>#f5c86b</string></dict>
+    </dict>
+    <dict>
+      <key>name</key><string>Preprocessor</string>
+      <key>scope</key><string>meta.preprocessor, keyword.control.preprocessor, keyword.other.preprocessor</string>
+      <key>settings</key><dict><key>foreground</key><string>#f6b08a</string></dict>
+    </dict>
+    <dict>
+      <key>name</key><string>Operators</string>
+      <key>scope</key><string>keyword.operator, punctuation.separator</string>
+      <key>settings</key><dict><key>foreground</key><string>#e5e7eb</string></dict>
+    </dict>
+  </array>
+</dict>
+</plist>

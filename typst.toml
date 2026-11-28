@@ -1,0 +1,16 @@
+[package]
+name = "maths-template"
+version = "0.1.0"
+entrypoint = "template.typ"
+authors = ["Chuck Hu"]
+license = "MIT"
+description = "A 16:9 mathematics and lecture slide template with theorem environments and highlighted code."
+repository = "https://github.com/Chuck0618/maths-Template"
+keywords = ["slides", "presentation", "mathematics", "lecture"]
+categories = ["presentation"]
+compiler = "0.15.1"
+
+[template]
+path = "."
+entrypoint = "example.typ"
+thumbnail = "images/preview.png"

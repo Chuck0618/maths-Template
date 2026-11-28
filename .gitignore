@@ -1,0 +1,4 @@
+*.pdf
+!example.pdf
+.DS_Store
+.typst/

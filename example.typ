@@ -6,7 +6,7 @@
 #slide(title: "A clean starting point")[
   - A 16:9 canvas for lectures, seminars, and short talks
   - Automatic cover, section dividers, running headers, and page progress
-  - Native Typst mathematics and breakable theorem environments
+  - Standard LaTeX mathematics and breakable theorem environments
   - Use #emph[emphasis] for ideas and #code[`expr`] for source code
 ]
 
@@ -33,11 +33,19 @@ int main() {
 
 === Mathematical Writing
 
-#slide(title: "Native mathematics")[
-  Euler's identity combines five fundamental constants:
-  $ e^(i pi) + 1 = 0 $
+#slide(title: "Standard LaTeX mathematics")[
+  Inline LaTeX works directly: $\sin x + \frac{a}{b}$ and $e^{i\pi}+1=0$.
+  \[
+    \int_a^b f(x)\,dx = F(b)-F(a)
+  \]
   #theorem[If $f$ is continuous on $[a,b]$, then $f$ is bounded on $[a,b]$.]
   #proof[This follows from the extreme value theorem.]
+]
+
+#slide(title: "Manual LaTeX entry points")[
+  Use the manual forms when compiling without the preprocessor:
+  - Inline: #mi(`\sin x + \frac{a}{b}`)
+  #equ(`\int_a^b f(x)\,dx = F(b)-F(a)`)
 ]
 
 #slide(title: "Explicit language selection")[

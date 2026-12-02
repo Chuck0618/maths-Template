@@ -2,3 +2,5 @@
 !example.pdf
 .DS_Store
 .typst/
+__pycache__/
+.*.latex-*.typ

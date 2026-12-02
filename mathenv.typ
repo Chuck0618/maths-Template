@@ -2,7 +2,11 @@
 // Typst downloads the package automatically on the first build.
 
 #import "@preview/ctheorems:1.1.3": *
+#import "@preview/mitex:0.2.7": *
 #import "metadata.typ": theme_ink
+
+// MiTeX provides #mi for inline LaTeX. #equ is the matching display alias.
+#let equ(body) = mimath(body)
 
 #let mythmplain = thmbox.with(
   padding: (top: 0em, bottom: 0em),

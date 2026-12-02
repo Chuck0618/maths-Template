@@ -1,6 +1,6 @@
 # Maths Template — Orange Slides
 
-A standalone 16:9 Typst slide template for mathematics lectures, seminars, and technical talks. It provides an automatic cover and section dividers, theorem environments, native content flow, and compact highlighted code panels.
+A standalone, self-contained 16:9 Typst slide template for mathematics lectures, seminars, and technical talks. It provides automatic covers and section dividers, theorem environments, standard LaTeX mathematics, bundled fonts, and compact highlighted code panels.
 
 ![Template preview](images/preview.png)
 
@@ -8,28 +8,43 @@ A standalone 16:9 Typst slide template for mathematics lectures, seminars, and t
 
 - 16:9 pages with a cream surface, navy typography, and orange accents
 - Automatic cover, section pages, running headers, footers, and page progress
+- **Standard LaTeX inline math with `$...$` and display math with `\[...\]`**
+- Optional manual LaTeX entry points: `#mi` for inline and `#equ` for display
 - Numbered definitions, theorems, corollaries, propositions, and lemmas
 - Unnumbered remarks, exercises, notation blocks, examples, and proofs
 - Inline code plus multiline panels with syntax highlighting and line numbers
 - Optional two-column slides with prose on the left and code on the right
-- Whole-panel pagination: a listing that fits on one page moves intact to the next page when needed
-- Safe continuation for genuinely oversized listings without losing boundary lines
+- Whole-panel pagination and safe continuation for genuinely oversized listings
+- **All required fonts and their licenses included in `fonts/`**
 
 ## Requirements
 
-- Typst 0.15.1 or a compatible newer 0.15 release
-- Network access on the first build so Typst can download `ctheorems` 1.1.3
-- Recommended fonts: Open Sans, Marcellus, Noto Sans CJK, and Noto Sans Mono; fallback stacks are included
+- Python 3.9 or newer
+- Either the Typst 0.15.x CLI or the Python package `typst==0.15.2`
+- Network access on the first build so Typst can download `ctheorems` 1.1.3 and `mitex` 0.2.7
+
+No system font installation is required. The build uses `fonts/` and disables system-font lookup so missing bundled fonts cannot be hidden by a local machine.
 
 ## Quick start
 
 ```bash
 git clone https://github.com/Chuck0618/maths-Template.git
 cd maths-Template
-typst compile --root . example.typ
+
+# Only needed when the Typst CLI is not installed:
+python3 -m pip install typst==0.15.2
+
+python3 build.py example.typ
 ```
 
-The command creates `example.pdf`. To start a new presentation, copy `example.typ` and replace its content.
+The command creates `example.pdf`. To start a new presentation, copy `example.typ`, replace its content, and run the same builder on the new file.
+
+```bash
+python3 build.py talk.typ
+python3 build.py talk.typ -o build/talk.pdf
+```
+
+**Use `build.py` rather than calling `typst compile` directly when writing LaTeX delimiters.** Typst's native `$...$` parser does not accept commands such as `\frac{a}{b}`; the builder translates those delimiters through MiTeX before compilation. Your source file is never modified.
 
 ## Basic usage
 
@@ -59,15 +74,62 @@ Edit `metadata.typ` before compiling:
 #let presentation_subtitle = "A concise subtitle"
 #let author = "Your Name"
 #let institution = "Your Institution"
-#let date = "2026-11-29"
+#let date = "2026-12-02"
 #let logo_path = "images/logo.svg"
 ```
 
 The same file contains the color palette and font stacks. Replace `images/logo.svg` with your own SVG, or change `logo_path` to another local image. The line-art brace decoration is in `images/braces.svg`.
 
+## LaTeX mathematics
+
+### Inline formulas
+
+Use single dollar delimiters with standard LaTeX commands:
+
+```typst
+Euler's identity is $e^{i\pi}+1=0$, and this is $\sin x + \frac{a}{b}$.
+```
+
+The builder converts each inline formula to `#mi(...)`. `\(...\)` is also accepted.
+
+### Display formulas
+
+Use `\[` and `\]` for display mathematics:
+
+```typst
+\[
+  \int_a^b f(x)\,dx = F(b)-F(a)
+\]
+```
+
+The builder converts this to `#equ(...)`. `$$...$$` is supported as an additional display delimiter.
+
+### Manual entry points
+
+When a source file is compiled directly, or when explicit control is preferable, use:
+
+```typst
+Inline: #mi(`\sin x + \frac{a}{b}`)
+
+#equ(`\int_a^b f(x)\,dx = F(b)-F(a)`)
+```
+
+A literal dollar sign must be escaped as `\$`. Raw code, quoted strings, and line or block comments are not transformed. Unterminated math delimiters produce a source line and column error.
+
+### Theorem environments
+
+```typst
+#definition[A group is a set equipped with an associative binary operation, an identity, and inverses.]
+
+#theorem[Every finite group $G$ has a finite generating set.]
+#proof[Take all elements of $G$ as the generating set.]
+```
+
+Available numbered environments: `definition`, `theorem`, `corollary`, `proposition`, and `lemma`. Available unnumbered environments: `remark`, `exercise`, `notation`, and `example`. Use `proof` for proofs.
+
 ## Code
 
-Use `#code` for source text and `#emph` for semantic emphasis. Multiline code automatically becomes a panel; C++ is detected from common tokens.
+Use `#code` for source text and `#emph` for semantic emphasis. Multiline code automatically becomes a panel; C++ is detected from common tokens. Dollar signs inside raw code remain unchanged.
 
 ```typst
 #slide(title: "A complete example")[
@@ -102,41 +164,48 @@ Use the optional `code` parameter for a two-column slide:
 
 The editor palette is defined in `code-theme-orange.tmTheme`. Code uses a regular font weight and a thin accent strip rather than a tall textual header.
 
-## Mathematics
+## Bundled fonts
 
-Native Typst math needs no compatibility layer:
+The `fonts/` directory includes:
 
-```typst
-$ e^(i pi) + 1 = 0 $
-```
+- Open Sans regular, bold, and italic
+- Marcellus regular
+- Noto Sans CJK regular and bold, including Noto Sans Mono CJK
+- Noto Serif CJK regular and bold
+- Noto Sans Mono regular and bold
+- New Computer Modern Math Book for mathematical notation
+- DejaVu Sans Mono regular, bold, italic, and bold italic as Typst's raw-text fallback
 
-Theorem environments are available after importing `template.typ`:
-
-```typst
-#definition[A group is a set equipped with an associative binary operation, an identity, and inverses.]
-
-#theorem[Every finite group has a finite generating set.]
-#proof[Take all elements of the group as the generating set.]
-```
-
-Available numbered environments: `definition`, `theorem`, `corollary`, `proposition`, and `lemma`. Available unnumbered environments: `remark`, `exercise`, `notation`, and `example`. Use `proof` for proofs.
+Font licenses are included beside the font files. The builder passes `--font-path fonts` (or the equivalent Python API option) and sets `ignore_system_fonts=True`, so a clean build verifies that the bundle is sufficient.
 
 ## Pagination behavior
 
 Slides use native breakable content flow rather than geometric scaling. Running headers and footers remain on continuation pages. Code-panel height is measured at the actual column width. Panels that fit within the full body height are kept together; oversized panels continue safely with sequential line numbers.
+
+## Test
+
+```bash
+make test
+```
+
+This runs delimiter and source-preservation unit tests, then compiles `example.typ` using only the bundled fonts. To build without running the tests, use `make example`.
 
 ## Repository layout
 
 ```text
 template.typ              Slide system and public API
 metadata.typ              Metadata, palette, fonts, and asset paths
-mathenv.typ               Theorem and proof environments
+mathenv.typ               Theorem, proof, and MiTeX environments
+build.py                  LaTeX-aware build driver with bundled-font isolation
 code-theme-orange.tmTheme Syntax highlighting palette
 example.typ               Compilable usage example
 example.pdf               Prebuilt example output
 images/                   Logo, line art, and repository preview
+fonts/                    Required font files and licenses
+tests/test_latex.py       Math delimiter and source-preservation tests
+Makefile                  Build and test commands
 ```
 
 ## License
 
-Released under the MIT License. See `LICENSE`.
+Project code is released under the MIT License. See `LICENSE`. Bundled fonts retain their original licenses, including SIL OFL, DejaVu, and NewCM terms; see the license files in `fonts/`.

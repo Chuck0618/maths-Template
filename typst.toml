@@ -1,12 +1,12 @@
 [package]
 name = "maths-template"
-version = "0.1.0"
+version = "0.2.0"
 entrypoint = "template.typ"
 authors = ["Chuck Hu"]
 license = "MIT"
-description = "A 16:9 mathematics and lecture slide template with theorem environments and highlighted code."
+description = "A self-contained 16:9 slide template with LaTeX math, theorem environments, bundled fonts, and highlighted code."
 repository = "https://github.com/Chuck0618/maths-Template"
-keywords = ["slides", "presentation", "mathematics", "lecture"]
+keywords = ["slides", "presentation", "mathematics", "lecture", "latex"]
 categories = ["presentation"]
 compiler = "0.15.1"
 

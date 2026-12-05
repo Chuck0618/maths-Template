@@ -24,7 +24,7 @@
 #let code_background = rgb("#27303c")
 #let code_header = rgb("#2e3847")
 
-#let font_body = ("Open Sans", "Noto Sans CJK SC", "WenQuanYi Zen Hei", "sans-serif")
-#let font_display = ("Marcellus", "Noto Serif CJK SC", "Georgia", "serif")
-#let font_mono = ("Noto Sans Mono", "Consolas", "Liberation Mono", "monospace")
-#let font_quote = ("Noto Serif CJK SC", "Georgia", "serif")
+#let font_body = ("Open Sans", "Noto Sans CJK SC")
+#let font_display = ("Marcellus", "Noto Serif CJK SC")
+#let font_mono = ("Noto Sans Mono", "Noto Sans Mono CJK SC", "DejaVu Sans Mono")
+#let font_quote = ("Noto Serif CJK SC", "Marcellus")

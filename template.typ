@@ -65,7 +65,7 @@
           })
           pad(x: 14pt, y: 4pt, {
             set text(
-              font: ("Noto Sans Mono", "Noto Sans Mono CJK SC", "monospace"),
+              font: ("Noto Sans Mono", "Noto Sans Mono CJK SC", "DejaVu Sans Mono"),
               fill: rgb("#f8f8f8"), size: 0.78em, weight: "regular"
             )
             set par(leading: 0.12em, spacing: 0.04em)

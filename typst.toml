@@ -1,6 +1,6 @@
 [package]
 name = "maths-template"
-version = "0.2.0"
+version = "0.2.1"
 entrypoint = "template.typ"
 authors = ["Chuck Hu"]
 license = "MIT"

@@ -176,7 +176,7 @@ The `fonts/` directory includes:
 - New Computer Modern Math Book for mathematical notation
 - DejaVu Sans Mono regular, bold, italic, and bold italic as Typst's raw-text fallback
 
-Font licenses are included beside the font files. The builder passes `--font-path fonts` (or the equivalent Python API option) and sets `ignore_system_fonts=True`, so a clean build verifies that the bundle is sufficient.
+Font licenses are included beside the font files. The builder passes `--font-path fonts` (or the equivalent Python API option) and sets `ignore_system_fonts=True`, so a clean build verifies that the bundle is sufficient. Only concrete bundled font families are referenced; generic aliases such as `monospace`, `serif`, `Consolas`, and `Georgia` are intentionally omitted to prevent unknown-font warnings.
 
 ## Pagination behavior
 

@@ -3,6 +3,11 @@
 
 #let chapter-index = state("chapter-index", 0)
 
+#let meta-state = state("template-meta", (
+  title: presentation_title, subtitle: presentation_subtitle,
+  author: author, institution: institution,
+))
+
 #let dot-grid(columns: 6, rows: 5, spacing: 13pt) = {
   for row in range(rows) {
     for column in range(columns) {
@@ -136,7 +141,7 @@
 
 #let running-header(title) = context {
   let headers = query(selector(heading).before(here()))
-  let section = if headers == () { presentation_title } else { headers.last().body }
+  let section = if headers == () { meta-state.get().title } else { headers.last().body }
   block(width: 100%, height: 96pt, {
     place(left + top, dx: 0pt, dy: 26pt,
       text(size: 28pt, font: font_display, fill: theme_ink, weight: "bold",
@@ -152,7 +157,7 @@
   let ratio = if total > 0 { current / total } else { 0 }
   grid(columns: (auto, 1fr, auto), gutter: 12pt, align: center + horizon,
     image(logo_path, height: 23pt),
-    align(left, text(size: 8pt, font: font_mono, fill: theme_ink_soft, presentation_title)),
+    align(left, text(size: 8pt, font: font_mono, fill: theme_ink_soft, meta-state.get().title)),
     rect(width: 36pt, height: 27pt, radius: 4pt, fill: theme_accent_soft,
       align(center + horizon,
         text(size: 12pt, font: font_mono, fill: theme_accent, counter(page).display())))
@@ -216,7 +221,7 @@
           set align(left)
           text(size: 39pt, font: font_display, fill: theme_ink, weight: "bold", title)
           v(0.6em)
-          text(size: 18pt, fill: theme_ink_soft, presentation_title)
+          text(size: 18pt, fill: theme_ink_soft, meta-state.get().title)
         }))
       place(right + bottom, dx: -40pt, dy: -48pt, section-ornament(title))
       place(left + top, dx: 30pt, dy: 34pt, dot-grid(columns: 5, rows: 4))
@@ -224,13 +229,19 @@
   )
 )
 
-#let slides(doc) = {
+#let slides(doc, meta: none) = {
+  let m = if meta == none {
+    (title: presentation_title, subtitle: presentation_subtitle,
+      author: author, institution: institution)
+  } else { meta }
+  let title-size = if str(m.title).len() >= 12 { 34pt } else if str(m.title).len() >= 8 { 40pt } else { 50pt }
+  if meta != none { meta-state.update(_ => meta) }
   show: thmrules.with(qed-symbol: $square$)
   show link: link => underline(link)
   let width = beamer_format.at(0) * 2cm
   let height = beamer_format.at(1) * 2cm
 
-  set document(title: presentation_title, author: author)
+  set document(title: m.title, author: m.author)
   set text(font: font_body, size: 20pt, fill: theme_ink)
   set page(width: width, height: height, margin: 0pt, fill: theme_paper)
   set list(marker: ([•], [–], [·]))
@@ -272,19 +283,19 @@
     rect(width: 100%, height: 100%, fill: theme_paper, {
       place(left + top, dx: 48pt, dy: 42pt,
         text(size: 15pt, font: font_display, fill: theme_ink,
-          institution))
+          m.institution))
       place(left + top, dx: 48pt, dy: 158pt,
         block(width: 61%, {
           set align(left)
-          text(size: 50pt, font: font_display, fill: theme_ink, weight: "bold", presentation_title)
+          text(size: title-size, font: font_display, fill: theme_ink, weight: "bold", m.title)
           v(0.7em)
           rect(width: 65pt, height: 4pt, fill: theme_accent)
           v(0.9em)
-          text(size: 23pt, fill: theme_ink_soft, presentation_subtitle)
+          text(size: 23pt, fill: theme_ink_soft, m.subtitle)
         }))
       place(left + bottom, dx: 48pt, dy: -42pt, {
         set align(left)
-        text(size: 18pt, fill: theme_ink, author)
+        text(size: 18pt, fill: theme_ink, m.author)
         linebreak()
         v(0.3em)
         text(size: 12pt, font: font_mono, fill: theme_ink_soft, date)

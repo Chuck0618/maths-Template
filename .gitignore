@@ -1,5 +1,6 @@
 *.pdf
 !example.pdf
+!example-zh.pdf
 .DS_Store
 .typst/
 __pycache__/

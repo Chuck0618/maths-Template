@@ -34,10 +34,11 @@ cd maths-Template
 # Only needed when the Typst CLI is not installed:
 python3 -m pip install typst==0.15.2
 
-python3 build.py example.typ
+python3 build.py example.typ        # English deck
+python3 build.py example-zh.typ     # Chinese deck
 ```
 
-The command creates `example.pdf`. To start a new presentation, copy `example.typ`, replace its content, and run the same builder on the new file.
+The command creates `example.pdf` (and `example-zh.pdf`). To start a new presentation, copy one of the example files, replace its content, and run the same builder on the new file.
 
 ```bash
 python3 build.py talk.typ
@@ -79,6 +80,18 @@ Edit `metadata.typ` before compiling:
 ```
 
 The same file contains the color palette and font stacks. Replace `images/logo.svg` with your own SVG, or change `logo_path` to another local image. The line-art brace decoration is in `images/braces.svg`.
+
+To override the cover copy from a source file (for example an English and a Chinese deck), pass a `meta` record to the `slides` show rule:
+
+```typst
+#import "template.typ": *
+#show: slides.with(meta: (
+  title: "数学课件模板（中文）",
+  subtitle: "基于 Typst 的讲义与报告幻灯片",
+  author: "你的姓名",
+  institution: "你的单位 · 课程讲义",
+))
+```
 
 ## LaTeX mathematics
 
@@ -126,6 +139,16 @@ A literal dollar sign must be escaped as `\$`. Raw code, quoted strings, and lin
 ```
 
 Available numbered environments: `definition`, `theorem`, `corollary`, `proposition`, and `lemma`. Available unnumbered environments: `remark`, `exercise`, `notation`, and `example`. Use `proof` for proofs.
+
+### Bilingual theorem labels
+
+The default environments carry bilingual labels, for example `Theorem · 定理`, `Proof · 证明`, and `Corollary · 推论`. For a pure English label, append `-en` to the environment name (`theorem-en`, `proof-en`, …); for a pure Chinese label, append `-zh` (`theorem-zh`, `proof-zh`, …). Every environment is available in all three forms.
+
+```typst
+#theorem[Bilingual label by default: Theorem · 定理.]
+#theorem-en[English-only label: Theorem.]
+#theorem-zh[纯中文标签：定理。]
+```
 
 ### Biographical cards
 
@@ -217,8 +240,10 @@ metadata.typ              Metadata, palette, fonts, and asset paths
 mathenv.typ               Theorem, proof, and MiTeX environments
 build.py                  LaTeX-aware build driver with bundled-font isolation
 code-theme-orange.tmTheme Syntax highlighting palette
-example.typ               Compilable usage example
-example.pdf               Prebuilt example output
+example.typ               English compilable usage example
+example.pdf               Prebuilt English example output
+example-zh.typ            Chinese compilable usage example
+example-zh.pdf            Prebuilt Chinese example output
 images/                   Logo, line art, and repository preview
 fonts/                    Required font files and licenses
 tests/test_latex.py       Math delimiter and source-preservation tests

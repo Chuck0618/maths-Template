@@ -1,5 +1,7 @@
 # Maths Template — Orange Slides
 
+English · [中文](README-zh.md)
+
 A standalone, self-contained 16:9 Typst slide template for mathematics lectures, seminars, and technical talks. It provides automatic covers and section dividers, theorem environments, standard LaTeX mathematics, bundled fonts, and compact highlighted code panels.
 
 ![Template preview](images/preview.png)

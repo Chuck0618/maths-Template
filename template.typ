@@ -26,6 +26,40 @@
   place(left + top, dx: 258pt, dy: 54pt, text(size: 22pt, fill: theme_ink, "↓"))
 })
 
+// Recursively flatten a title (content or string) into plain text for matching.
+#let plain-text(it) = {
+  if type(it) == str { it }
+  else if it == [] { "" }
+  else if it.has("children") { it.children.map(plain-text).join("") }
+  else if it.has("body") { plain-text(it.body) }
+  else if it.has("text") { if type(it.text) == str { it.text } else { plain-text(it.text) } }
+  else { "" }
+}
+
+// A bare-coordinate dot: cx, cy are plain numbers treated as pt; r is a length.
+#let dot(cx, cy, r, fill: theme_accent) = {
+  let dx = cx * 1pt - r
+  let dy = cy * 1pt - r
+  place(left + top, dx: dx, dy: dy, circle(radius: r, fill: fill))
+}
+
+// A segment between two bare-coordinate points; a, b are plain (x, y) pairs.
+#let seg(a, b, stroke) = {
+  let x1 = a.at(0) * 1pt
+  let y1 = a.at(1) * 1pt
+  let dx = (b.at(0) - a.at(0)) * 1pt
+  let dy = (b.at(1) - a.at(1)) * 1pt
+  place(left + top, dx: x1, dy: y1, line(start: (0pt, 0pt), end: (dx, dy), stroke: stroke))
+}
+
+// Section-divider decoration chosen from the divider title. Add keyword branches
+// that map a course-specific diagram; the default falls back to flow-ornament().
+#let section-ornament(title) = {
+  let t = plain-text(title)
+  // if t.contains("...") { custom-art() } else { flow-ornament() }
+  flow-ornament()
+}
+
 #let detect-language(text) = {
   let decisive = ("#include", "std::", "using namespace", "int main",
                   "public:", "private:", "protected:", "template",
@@ -77,7 +111,7 @@
   )
   layout(size => {
     let candidate = build(true)
-    let full-height = beamer_format.at(1) * 2cm - 118pt - 58pt
+    let full-height = beamer_format.at(1) * 2cm - 130pt - 58pt
     // Auto-width measurement can wrap long source lines spuriously.
     let panel-height = measure(candidate, width: size.width).height
     if panel-height <= full-height {
@@ -103,11 +137,11 @@
 #let running-header(title) = context {
   let headers = query(selector(heading).before(here()))
   let section = if headers == () { presentation_title } else { headers.last().body }
-  block(width: 100%, height: 82pt, {
+  block(width: 100%, height: 96pt, {
     place(left + top, dx: 0pt, dy: 26pt,
       text(size: 28pt, font: font_display, fill: theme_ink, weight: "bold",
         if title == "" { section } else { title }))
-    place(left + top, dx: 0pt, dy: 78pt,
+    place(left + top, dx: 0pt, dy: 86pt,
       rect(width: 100%, height: 2pt, fill: theme_ink))
   })
 }
@@ -133,7 +167,7 @@
   pagebreak(weak: true)
   set page(
     width: width, height: height,
-    margin: (top: 118pt, bottom: 58pt, left: 36pt, right: 36pt),
+    margin: (top: 130pt, bottom: 58pt, left: 36pt, right: 36pt),
     header-ascent: 0%,
     footer-descent: 0%,
     fill: theme_paper,
@@ -145,6 +179,7 @@
       place(left + bottom, dx: 20pt, dy: -24pt, dot-grid(columns: 5, rows: 3))
     },
   )
+  v(6pt)
   if code == none {
     block(width: 100%, breakable: true, content)
   } else {
@@ -183,7 +218,7 @@
           v(0.6em)
           text(size: 18pt, fill: theme_ink_soft, presentation_title)
         }))
-      place(right + bottom, dx: -40pt, dy: -48pt, flow-ornament())
+      place(right + bottom, dx: -40pt, dy: -48pt, section-ornament(title))
       place(left + top, dx: 30pt, dy: 34pt, dot-grid(columns: 5, rows: 4))
     })
   )
@@ -196,13 +231,13 @@
   let height = beamer_format.at(1) * 2cm
 
   set document(title: presentation_title, author: author)
-  set text(font: font_body, size: 18pt, fill: theme_ink)
+  set text(font: font_body, size: 20pt, fill: theme_ink)
   set page(width: width, height: height, margin: 0pt, fill: theme_paper)
   set list(marker: ([•], [–], [·]))
   set table(stroke: 0.6pt + theme_line)
   show list.item: item => block(
     fill: theme_accent_soft, radius: 8pt,
-    inset: (x: 12pt, y: 8pt), breakable: true, item
+    inset: (x: 12pt, y: 6pt), breakable: true, item
   )
   show strong: set text(fill: theme_accent.darken(10%), weight: "bold")
   show quote: set align(right)
@@ -273,6 +308,31 @@
   let width = beamer_format.at(0) * 2cm
   let height = beamer_format.at(1) * 2cm
   content-page(content, title, width, height, code: code)
+}
+
+// Biographical card: an optional portrait or a monogram circle on the left,
+// name, latin/historical name, lifespan or origin, and the body on the right.
+#let biography(portrait: none, initial: "?", name: "", latin: "", life: "", body: []) = {
+  grid(columns: (auto, 1fr), gutter: 26pt, align: center + horizon,
+    block(width: 150pt, {
+      if portrait != none {
+        rect(width: 150pt, height: 150pt, stroke: 0.8pt + theme_line,
+          image(portrait, width: 150pt, height: 150pt, fit: "cover"))
+      } else {
+        circle(radius: 75pt, fill: theme_accent_soft, stroke: 1.2pt + theme_accent,
+          align(center + horizon, text(size: 46pt, font: font_display, fill: theme_accent, initial)))
+      }
+    }),
+    block(width: 100%, {
+      text(size: 23pt, weight: "bold", fill: theme_ink, name)
+      v(5pt)
+      text(size: 13pt, fill: theme_ink_soft, latin)
+      v(2pt)
+      text(size: 13pt, fill: theme_ink_soft, life)
+      v(10pt)
+      body
+    })
+  )
 }
 
 #let emph(body) = text(fill: theme_accent.darken(10%), weight: "bold", body)

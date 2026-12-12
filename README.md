@@ -127,6 +127,25 @@ A literal dollar sign must be escaped as `\$`. Raw code, quoted strings, and lin
 
 Available numbered environments: `definition`, `theorem`, `corollary`, `proposition`, and `lemma`. Available unnumbered environments: `remark`, `exercise`, `notation`, and `example`. Use `proof` for proofs.
 
+### Biographical cards
+
+Introduce a mathematician with a card pairing an optional portrait with the name, latin/historical name, lifespan or origin, and a short body:
+
+```typst
+#biography(initial: "G", name: "Carl Friedrich Gauss",
+  latin: "Carolus Fridericus Gauss", life: "1777 – 1855",
+  body: [
+    - Known as the prince of mathematicians
+    - Contributions to number theory, analysis, and astronomy
+  ])
+```
+
+Pass `portrait: "images/portrait.jpg"` to use a photo instead of the monogram circle.
+
+### Section-divider decorations
+
+The divider decoration is chosen from the divider title through `#section-ornament(title)`. By default it falls back to the built-in flow diagram. Add keyword branches in `template.typ` to match a course-specific diagram; the helpers `#plain-text`, `#dot`, and `#seg` build custom line art.
+
 ## Code
 
 Use `#code` for source text and `#emph` for semantic emphasis. Multiline code automatically becomes a panel; C++ is detected from common tokens. Dollar signs inside raw code remain unchanged.
